@@ -66,7 +66,7 @@ Autocomplete dropdown → map.setView()
 ##  Project Structure
 
 ```
-geo-finder/
+GeoFinder/
 ├── public/
 |   └── app.js
 │   └── index.html
