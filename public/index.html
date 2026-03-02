@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoFinder</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="logo-icon">🌍</span>
+            <span>GeoFinder</span>
+        </div>
+        <div class="navbar-controls">
+            <select name="Type" id="type" class="type-select">
+                <option value="hospital">🏥 Hospital</option>
+                <option value="clinic">🩺 Clinic</option>
+                <option value="pharmacy">💊 Pharmacy</option>
+                <option value="school">🏫 School</option>
+                <option value="restaurant">🍽️ Restaurant</option>
+            </select>
+        </div>
+    </nav>
+
+    <!-- Status Bar -->
+    <div id="status-bar" class="status-bar">
+        <div class="spinner"></div>
+        <span id="status-text">Locating you...</span>
+    </div>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

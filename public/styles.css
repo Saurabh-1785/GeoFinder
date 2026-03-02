@@ -1,0 +1,169 @@
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 0 24px;
+    height: 60px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    flex-shrink: 0;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand .logo-icon {
+    font-size: 1.6rem;
+}
+
+.navbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ===== Dropdown ===== */
+.type-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    padding: 8px 36px 8px 14px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6.5 6.5 6.5-6.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+}
+
+.type-select:hover,
+.type-select:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.type-select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+/* ===== Status Bar ===== */
+.status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f0f4f8;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    color: #16213e;
+    border-bottom: 1px solid #e2e8f0;
+    min-height: 36px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.status-bar.loading {
+    color: #16213e;
+    background: #ebf4ff;
+}
+
+.status-bar.success {
+    color: #16213e;
+    background: #f0fff4;
+}
+
+.status-bar.error {
+    color: #c53030;
+    background: #fff5f5;
+}
+
+/* ===== Spinner ===== */
+.spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid rgba(43, 108, 176, 0.25);
+    border-top-color: #2b6cb0;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.status-bar.loading .spinner {
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== Map ===== */
+#map {
+    flex: 1;
+    width: 100%;
+}
+
+/* ===== Leaflet popup override ===== */
+.leaflet-popup-content-wrapper {
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.leaflet-popup-content {
+    margin: 10px 14px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 14px;
+        height: 52px;
+    }
+
+    .navbar-brand {
+        font-size: 1.15rem;
+    }
+
+    .type-select {
+        padding: 6px 30px 6px 10px;
+        font-size: 0.82rem;
+    }
+
+    .status-bar {
+        font-size: 0.78rem;
+        padding: 6px 12px;
+    }
+}
