@@ -46,6 +46,80 @@ body {
     gap: 16px;
 }
 
+/* ===== Search Box ===== */
+.search-box {
+    position: relative;
+}
+
+.search-input {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    width: 260px;
+    transition: all 0.2s ease;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input:focus {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.45);
+    width: 300px;
+}
+
+/* ===== Suggestions Dropdown ===== */
+.suggestions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 4px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 2000;
+}
+
+.suggestions.active {
+    display: block;
+}
+
+.suggestion-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #1a1a2e;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s ease;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background: #ebf4ff;
+}
+
+.suggestion-item .suggestion-name {
+    font-weight: 600;
+}
+
+.suggestion-item .suggestion-detail {
+    font-size: 0.78rem;
+    color: #718096;
+    margin-top: 2px;
+}
+
 /* ===== Dropdown ===== */
 .type-select {
     appearance: none;

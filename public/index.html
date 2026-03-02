@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GeoFinder</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,16 +14,18 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="navbar-brand">
-            <span class="logo-icon">🌍</span>
+            <span class="logo-icon"></span>
             <span>GeoFinder</span>
         </div>
         <div class="navbar-controls">
+            <div class="search-box">
+                <input type="text" id="search-input" class="search-input" placeholder="Search location..." autocomplete="off" />
+                <div id="suggestions" class="suggestions"></div>
+            </div>
             <select name="Type" id="type" class="type-select">
-                <option value="hospital">🏥 Hospital</option>
-                <option value="clinic">🩺 Clinic</option>
-                <option value="pharmacy">💊 Pharmacy</option>
-                <option value="school">🏫 School</option>
-                <option value="restaurant">🍽️ Restaurant</option>
+                <option value="hospital">Hospital</option>
+                <option value="clinic">Clinic</option>
+                <option value="restaurant">Restaurant</option>
             </select>
         </div>
     </nav>
@@ -36,6 +40,7 @@
     <div id="map"></div>
 
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
